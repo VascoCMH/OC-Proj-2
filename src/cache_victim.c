@@ -19,10 +19,10 @@ uint8_t victim_read(Cache *cache, uint32_t address)
     
     stats_record(EVENT_CPU_READ);
     
-    // looks at the possible line
+    // Vé se esta em L1
     L1Line *line = &cache->l1[index];
 
-    // if hit
+    // Se estiver
     if (line->valid && line->tag == tag) {
         stats_record(EVENT_L1_HIT);
         return line->data[offset];
