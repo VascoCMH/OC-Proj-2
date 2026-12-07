@@ -30,7 +30,7 @@ uint8_t victim_read(Cache *cache, uint32_t address)
 
     stats_record(EVENT_L1_MISS);
 
-    for (int i = 0; i < VICTIM_BLOCKS; i++) {
+    for (unsigned i = 0; i < VICTIM_BLOCKS; i++) {
         VictimEntry *victim_line = &cache->victim[i];
 
         if (victim_line->valid && victim_line->block_number == block_number) {
@@ -68,8 +68,8 @@ uint8_t victim_read(Cache *cache, uint32_t address)
 
     if (line->valid) {
         /* 1. escolher a entrada: primeira inválida, senão a LRU */
-        int chosen = 0;
-        for (int i = 0; i < VICTIM_BLOCKS; i++) {
+        unsigned chosen = 0;
+        for (unsigned i = 0; i < VICTIM_BLOCKS; i++) {
             if (!cache->victim[i].valid) { chosen = i; break; }
             if (cache->victim[i].last_used < cache->victim[chosen].last_used)
                 chosen = i;
@@ -120,7 +120,7 @@ void victim_write(Cache *cache, uint32_t address, uint8_t value)
 
     stats_record(EVENT_L1_MISS);
 
-    for (int i = 0; i < VICTIM_BLOCKS; i++) {
+    for (unsigned i = 0; i < VICTIM_BLOCKS; i++) {
         VictimEntry *victim_line = &cache->victim[i];
 
         if (victim_line->valid && victim_line->block_number == block_number) {
@@ -163,8 +163,8 @@ void victim_write(Cache *cache, uint32_t address, uint8_t value)
 
     if (line->valid) {
         /* 1. escolher a entrada: primeira inválida, senão a LRU */
-        int chosen = 0;
-        for (int i = 0; i < VICTIM_BLOCKS; i++) {
+        unsigned chosen = 0;
+        for (unsigned i = 0; i < VICTIM_BLOCKS; i++) {
             if (!cache->victim[i].valid) { chosen = i; break; }
             if (cache->victim[i].last_used < cache->victim[chosen].last_used)
                 chosen = i;
