@@ -196,8 +196,22 @@ void victim_write(Cache *cache, uint32_t address, uint8_t value)
 
 void victim_flush(Cache *cache)
 {
-    /* TODO: flush this mode without invalidation or recency changes.
-     * Emit no CPU/lookup events. Memory writes record their own events.
-     */
+    /* 1. L1 primeiro, por ordem de índice */
+    for (unsigned i = 0; i < L1_LINES; i++) {
+        L1Line *line = &cache->l1[i];
+        if (line->valid && line->dirty) {
+            memory_write_block((line->tag * L1_LINES + i) * BLOCK_SIZE, line->data);
+            line->dirty = false;
+        }
+    }
+
+    /* 2. depois a victim, por ordem de índice */
+    for (unsigned i = 0; i < VICTIM_BLOCKS; i++) {
+        VictimEntry *e = &cache->victim[i];
+        if (e->valid && e->dirty) {
+            memory_write_block(e->block_number * BLOCK_SIZE, e->data);
+            e->dirty = false;
+        }
+    }
 
 }
